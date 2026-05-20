@@ -4,6 +4,7 @@ import { BookingForm } from "@/components/booking-form";
 import { gallerySlides, packages, services, steps } from "@/components/data";
 import { GalleryCarousel } from "@/components/gallery-carousel";
 import { PawMark, ServiceIcon } from "@/components/icons";
+import { QuickBooking } from "@/components/quick-booking";
 
 const navLinks = [
   { href: "#services", label: "洗护项目" },
@@ -75,6 +76,7 @@ function Hero() {
             查看服务
           </ButtonLink>
         </div>
+        <QuickBooking />
         <div className="mt-11 grid max-w-[640px] animate-rise grid-cols-1 gap-3.5 opacity-0 [animation-delay:.28s] sm:grid-cols-3" aria-label="门店亮点">
           {[
             ["1v1", "独立洗护间"],
