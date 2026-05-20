@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>毛茸光年 Pet Spa</title>
+  <meta name="description" content="毛茸光年是一家专注宠物洗护、美容、SPA 与皮毛健康护理的精品门店。">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #24312c;
+      --muted: #67726d;
+      --paper: #fffaf1;
+      --milk: #f7ead8;
+      --sage: #8aa78f;
+      --moss: #476b55;
+      --coral: #e97862;
+      --gold: #c99b55;
+      --sky: #92bdc7;
+      --shadow: 0 22px 70px rgba(54, 48, 37, .16);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(146, 189, 199, .28), transparent 34rem),
+        linear-gradient(135deg, #fffdf7 0%, #fff6e8 44%, #edf5ee 100%);
+      font-family: "Noto Serif SC", "Songti SC", serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .34;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(71, 107, 85, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 107, 85, .07) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px clamp(18px, 4vw, 56px);
+      border-bottom: 1px solid rgba(71, 107, 85, .14);
+      background: rgba(255, 250, 241, .84);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(36, 49, 44, .2);
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(201, 155, 85, .28);
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--moss);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 3vw, 34px);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 7px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: var(--coral);
+      transition: transform .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta,
+    .primary,
+    .ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .nav-cta,
+    .primary {
+      color: #fffaf1;
+      background: var(--ink);
+      box-shadow: 5px 5px 0 rgba(233, 120, 98, .45);
+    }
+
+    .ghost {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .55);
+      box-shadow: 5px 5px 0 rgba(71, 107, 85, .16);
+    }
+
+    .nav-cta:hover,
+    .primary:hover,
+    .ghost:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(233, 120, 98, .32);
+    }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 70px);
+      padding: clamp(40px, 6vw, 86px) clamp(18px, 5vw, 76px) 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      color: var(--moss);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--moss);
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-size: clamp(48px, 8vw, 112px);
+      line-height: .96;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 640px;
+      margin-top: 46px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-top: 1px solid rgba(36, 49, 44, .18);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--moss);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 630px;
+    }
+
+    .photo-stack {
+      position: absolute;
+      inset: 0;
+    }
+
+    .photo {
+      position: absolute;
+      overflow: hidden;
+      border: 10px solid #fffaf1;
+      box-shadow: var(--shadow);
+      background: #ddd;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .6s ease;
+    }
+
+    .photo:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-main {
+      right: 0;
+      top: 6px;
+      width: min(88%, 540px);
+      height: 470px;
+      border-radius: 120px 8px 8px 8px;
+    }
+
+    .photo-small {
+      left: 0;
+      bottom: 54px;
+      width: 248px;
+      height: 290px;
+      border-color: #fdf4e5;
+      border-radius: 8px 8px 92px 8px;
+    }
+
+    .tag {
+      position: absolute;
+      right: 28px;
+      bottom: 62px;
+      width: min(82%, 390px);
+      padding: 24px;
+      border: 1px solid rgba(36, 49, 44, .16);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, .9);
+      box-shadow: 12px 14px 0 rgba(138, 167, 143, .22);
+      backdrop-filter: blur(16px);
+    }
+
+    .tag b {
+      display: block;
+      font-size: 19px;
+    }
+
+    .tag p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: clamp(62px, 8vw, 118px) clamp(18px, 5vw, 76px);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(260px, .52fr);
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-size: clamp(36px, 5vw, 70px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .services {
+      background: linear-gradient(180deg, rgba(255, 250, 241, .45), rgba(237, 245, 238, .9));
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service {
+      min-height: 300px;
+      padding: 24px;
+      border: 1px solid rgba(36, 49, 44, .14);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .7);
+      box-shadow: 0 16px 40px rgba(54, 48, 37, .08);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-8px);
+      background: #fffdf7;
+    }
+
+    .service svg {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 30px;
+      stroke: var(--moss);
+      stroke-width: 1.7;
+      fill: none;
+    }
+
+    .service h3 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .service p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .service .price {
+      display: block;
+      margin-top: 24px;
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    .ritual {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: clamp(24px, 5vw, 62px);
+      align-items: center;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .ritual-photo {
+      min-height: 560px;
+      border-radius: 8px 140px 8px 8px;
+      background:
+        linear-gradient(to top, rgba(36, 49, 44, .55), transparent 60%),
+        url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?auto=format&fit=crop&w=1200&q=88") center / cover;
+      box-shadow: 16px 16px 0 rgba(201, 155, 85, .22);
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid rgba(255, 250, 241, .18);
+      counter-increment: step;
+    }
+
+    .step::before {
+      content: "0" counter(step);
+      color: var(--gold);
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .step p {
+      margin: 8px 0 0;
+      color: rgba(255, 250, 241, .72);
+      line-height: 1.75;
+    }
+
+    .pricing {
+      background: #fffaf1;
+    }
+
+    .price-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .package {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid rgba(36, 49, 44, .16);
+      border-radius: var(--radius);
+      background: #fffdf7;
+      box-shadow: 0 20px 55px rgba(54, 48, 37, .1);
+    }
+
+    .package.featured {
+      color: #fffaf1;
+      background: var(--moss);
+    }
+
+    .package.featured .package-note,
+    .package.featured li {
+      color: rgba(255, 250, 241, .78);
+    }
+
+    .package small {
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    .package.featured small {
+      color: #ffd28c;
+    }
+
+    .package h3 {
+      margin: 12px 0;
+      font-size: 28px;
+    }
+
+    .amount {
+      margin: 0 0 18px;
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .amount span {
+      font-size: 16px;
+      color: inherit;
+      opacity: .72;
+    }
+
+    .package-note {
+      min-height: 52px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .package ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .package li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .package li::before {
+      content: "✓";
+      margin-right: 9px;
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: clamp(24px, 5vw, 60px);
+      align-items: start;
+      background:
+        linear-gradient(110deg, rgba(233, 120, 98, .11), transparent 36%),
+        #edf5ee;
+    }
+
+    .booking-panel {
+      padding: 30px;
+      border: 1px solid rgba(36, 49, 44, .16);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .78);
+      box-shadow: 14px 14px 0 rgba(146, 189, 199, .22);
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    input,
+    select {
+      min-height: 48px;
+      width: 100%;
+      border: 1px solid rgba(36, 49, 44, .22);
+      border-radius: var(--radius);
+      padding: 0 13px;
+      color: var(--ink);
+      background: #fffdf7;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--moss);
+      box-shadow: 0 0 0 4px rgba(138, 167, 143, .2);
+    }
+
+    .form-result {
+      grid-column: 1 / -1;
+      min-height: 28px;
+      margin: 0;
+      color: var(--moss);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .visit-card {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .pet-map {
+      position: relative;
+      overflow: hidden;
+      min-height: 330px;
+      margin-top: 26px;
+      border: 1px solid rgba(36, 49, 44, .16);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .34) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, .36) 1px, transparent 1px),
+        linear-gradient(145deg, #f8eddc 0%, #e7f3ec 58%, #dff0f3 100%);
+      background-size: 34px 34px, 34px 34px, auto;
+      box-shadow: 12px 12px 0 rgba(201, 155, 85, .18);
+      isolation: isolate;
+    }
+
+    .pet-map::before,
+    .pet-map::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .pet-map::before {
+      inset: 126px -18px auto -18px;
+      height: 58px;
+      transform: rotate(-8deg);
+      border-block: 1px dashed rgba(71, 107, 85, .22);
+      background: rgba(255, 253, 247, .82);
+      box-shadow: 0 20px 0 rgba(255, 253, 247, .55);
+    }
+
+    .pet-map::after {
+      inset: -30px auto -24px 56%;
+      width: 58px;
+      transform: rotate(13deg);
+      border-inline: 1px dashed rgba(71, 107, 85, .22);
+      background: rgba(255, 253, 247, .74);
+    }
+
+    .map-road {
+      position: absolute;
+      z-index: 2;
+      color: rgba(71, 107, 85, .62);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .map-road.main {
+      left: 22px;
+      top: 154px;
+      transform: rotate(-8deg);
+    }
+
+    .map-road.cross {
+      right: 18px;
+      top: 88px;
+      transform: rotate(103deg);
+    }
+
+    .map-block {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      min-width: 82px;
+      min-height: 54px;
+      padding: 10px;
+      border: 1px solid rgba(71, 107, 85, .14);
+      border-radius: 8px;
+      color: rgba(36, 49, 44, .7);
+      background: rgba(255, 250, 241, .72);
+      box-shadow: 6px 7px 0 rgba(146, 189, 199, .14);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .map-block:nth-of-type(1) {
+      left: 24px;
+      top: 28px;
+    }
+
+    .map-block:nth-of-type(2) {
+      right: 34px;
+      top: 26px;
+    }
+
+    .map-block:nth-of-type(3) {
+      left: 36px;
+      bottom: 26px;
+    }
+
+    .map-block:nth-of-type(4) {
+      right: 38px;
+      bottom: 34px;
+    }
+
+    .paw-trail {
+      position: absolute;
+      z-index: 3;
+      left: 30%;
+      top: 61%;
+      display: flex;
+      gap: 18px;
+      transform: rotate(-18deg);
+      color: rgba(233, 120, 98, .56);
+      font-size: 19px;
+    }
+
+    .paw-trail span:nth-child(even) {
+      transform: translateY(-9px) rotate(20deg);
+    }
+
+    .store-pin {
+      position: absolute;
+      z-index: 5;
+      left: 47%;
+      top: 39%;
+      width: min(45%, 235px);
+      transform: translate(-50%, -50%);
+      padding: 18px 18px 16px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: #fffdf7;
+      box-shadow: 9px 9px 0 rgba(233, 120, 98, .36);
+    }
+
+    .store-pin::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -13px;
+      width: 24px;
+      height: 24px;
+      transform: translateX(-50%) rotate(45deg);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      background: #fffdf7;
+    }
+
+    .pin-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      color: #fffaf1;
+      background: var(--coral);
+      box-shadow: 0 0 0 7px rgba(233, 120, 98, .14);
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .store-pin b {
+      position: relative;
+      z-index: 1;
+      display: block;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .store-pin span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .map-note {
+      position: absolute;
+      right: 16px;
+      bottom: 15px;
+      z-index: 4;
+      max-width: 190px;
+      padding: 10px 12px;
+      border: 1px solid rgba(36, 49, 44, .13);
+      border-radius: var(--radius);
+      color: var(--moss);
+      background: rgba(255, 253, 247, .82);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .visit-item {
+      padding: 18px 0;
+      border-top: 1px solid rgba(36, 49, 44, .16);
+    }
+
+    .visit-item b {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .visit-item span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .gallery {
+      padding-bottom: clamp(38px, 6vw, 80px);
+      background: #fffaf1;
+    }
+
+    .gallery-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px 8px 8px 120px;
+      height: clamp(360px, 48vw, 620px);
+      background: var(--ink);
+    }
+
+    .gallery-track {
+      display: flex;
+      height: 100%;
+      transform: translateX(calc(var(--active-slide, 0) * -100%));
+      transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .gallery-slide {
+      position: relative;
+      flex: 0 0 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-slide figcaption {
+      position: absolute;
+      left: clamp(16px, 4vw, 42px);
+      bottom: clamp(16px, 4vw, 38px);
+      max-width: min(430px, calc(100% - 32px));
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      color: #fffaf1;
+      background: rgba(36, 49, 44, .72);
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery-slide b {
+      display: block;
+      margin-bottom: 5px;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-weight: 500;
+    }
+
+    .gallery-slide span {
+      display: block;
+      color: rgba(255, 250, 241, .82);
+      line-height: 1.65;
+    }
+
+    .gallery-control {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 250, 241, .64);
+      border-radius: 999px;
+      color: #fffaf1;
+      background: rgba(36, 49, 44, .5);
+      backdrop-filter: blur(10px);
+      transform: translateY(-50%);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .gallery-control:hover {
+      background: rgba(36, 49, 44, .72);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .gallery-control.prev {
+      left: 18px;
+    }
+
+    .gallery-control.next {
+      right: 18px;
+    }
+
+    .gallery-dots {
+      position: absolute;
+      right: clamp(16px, 4vw, 40px);
+      bottom: clamp(18px, 4vw, 38px);
+      z-index: 3;
+      display: flex;
+      gap: 9px;
+    }
+
+    .gallery-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(255, 250, 241, .78);
+      border-radius: 999px;
+      background: rgba(255, 250, 241, .32);
+      cursor: pointer;
+    }
+
+    .gallery-dot.is-active {
+      width: 28px;
+      background: #fffaf1;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px clamp(18px, 5vw, 76px);
+      color: rgba(255, 250, 241, .7);
+      background: var(--ink);
+    }
+
+    footer strong {
+      color: #fffaf1;
+      font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: rise .75s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .08s; }
+    .delay-2 { animation-delay: .18s; }
+    .delay-3 { animation-delay: .28s; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .ritual,
+      .booking,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-art {
+        min-height: 540px;
+      }
+
+      .service-grid,
+      .price-board {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ritual-photo {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        padding: 12px 16px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-cta {
+        min-height: 38px;
+        padding-inline: 12px;
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-stats,
+      .service-grid,
+      .price-board,
+      form,
+      .gallery-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 468px;
+      }
+
+      .photo-main {
+        width: 100%;
+        height: 350px;
+        border-radius: 76px 8px 8px 8px;
+      }
+
+      .photo-small {
+        width: 176px;
+        height: 214px;
+        bottom: 20px;
+      }
+
+      .tag {
+        right: 0;
+        bottom: 0;
+        width: calc(100% - 42px);
+        padding: 18px;
+      }
+
+      .service {
+        min-height: 240px;
+      }
+
+      .step {
+        grid-template-columns: 54px 1fr;
+      }
+
+      .booking-panel {
+        padding: 20px;
+      }
+
+      .pet-map {
+        min-height: 360px;
+      }
+
+      .store-pin {
+        left: 50%;
+        top: 42%;
+        width: min(78%, 250px);
+      }
+
+      .map-block {
+        min-width: 70px;
+        min-height: 48px;
+        font-size: 12px;
+      }
+
+      .map-note {
+        left: 14px;
+        right: 14px;
+        max-width: none;
+      }
+
+      .gallery-carousel {
+        height: clamp(250px, 68vw, 430px);
+        border-radius: 8px 8px 8px 70px;
+      }
+
+      .gallery-slide {
+        height: 100%;
+      }
+
+      .gallery-control {
+        width: 38px;
+        height: 38px;
+      }
+
+      .gallery-slide figcaption {
+        padding: 12px;
+      }
+
+      .gallery-slide span {
+        font-size: 13px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="毛茸光年首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7.8 9.1c1 0 1.9-1.2 1.9-2.7S8.8 3.7 7.8 3.7 5.9 4.9 5.9 6.4s.9 2.7 1.9 2.7Zm8.4 0c1 0 1.9-1.2 1.9-2.7s-.9-2.7-1.9-2.7-1.9 1.2-1.9 2.7.9 2.7 1.9 2.7ZM4.8 13c.9.3 2-.5 2.5-1.8s.1-2.6-.8-2.9-2 .5-2.5 1.8-.1 2.6.8 2.9Zm14.4 0c.9-.3 1.3-1.6.8-2.9s-1.6-2.1-2.5-1.8-1.3 1.6-.8 2.9 1.6 2.1 2.5 1.8Zm-7.2-2.4c-3.2 0-5.8 4-5.8 6.4 0 1.7 1.5 2.5 3.2 1.9 1.7-.6 3.5-.6 5.2 0 1.7.6 3.2-.2 3.2-1.9 0-2.4-2.6-6.4-5.8-6.4Z"/></svg>
+      </span>
+      毛茸光年
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#services">洗护项目</a>
+      <a href="#ritual">护理流程</a>
+      <a href="#pricing">套餐价格</a>
+      <a href="#booking">预约到店</a>
+    </nav>
+    <a class="nav-cta" href="#booking">立即预约</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow reveal">宠物洗护 · 美容 · 皮毛护理</p>
+        <h1 class="reveal delay-1">把洗澡变成一场安静的小旅行</h1>
+        <p class="hero-copy reveal delay-2">毛茸光年为猫犬提供低应激洗护、造型修剪、SPA 泥膜、除浮毛和皮肤状态记录。我们让每只小客人被温柔对待，也让主人看得见护理过程。</p>
+        <div class="hero-actions reveal delay-3">
+          <a class="primary" href="#booking">预约本周档期</a>
+          <a class="ghost" href="#services">查看服务</a>
+        </div>
+        <div class="hero-stats reveal delay-3" aria-label="门店亮点">
+          <div class="stat"><strong>1v1</strong><span>独立洗护间</span></div>
+          <div class="stat"><strong>32°C</strong><span>恒温舒缓水浴</span></div>
+          <div class="stat"><strong>20min</strong><span>护理报告同步</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="宠物洗护环境展示">
+        <div class="photo-stack">
+          <figure class="photo photo-main">
+            <img src="https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=1100&q=88" alt="洗护后的狗狗坐在明亮空间中">
+          </figure>
+          <figure class="photo photo-small">
+            <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=700&q=88" alt="干净放松的猫咪">
+          </figure>
+          <aside class="tag">
+            <b>低应激洗护标准</b>
+            <p>香氛不过量、吹风分阶段、每次服务记录毛结、皮屑、耳道和爪垫状态。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-head">
+        <h2>为不同毛孩子，安排不同节奏</h2>
+        <p>洗护师会先评估年龄、体型、毛量和当日情绪，再决定水温、吹风距离、梳理工具与休息节点。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 29c-2-7 1-15 8-17 8-3 17 2 18 11 1 10-7 16-16 15-5 0-9-3-10-9Z"/><path d="M18 25c5 2 10 2 15 0M16 17c-3-5-8-5-10 0m26-3c3-5 8-5 10 0"/></svg>
+          <h3>基础洁净浴</h3>
+          <p>清洁、护毛、耳眼护理、爪底修整，适合日常维持清爽状态。</p>
+          <span class="price">¥98 起</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 15h28M10 24h22M10 33h28"/><path d="M38 15l4-4m-4 13 4-4m-4 13 4-4"/></svg>
+          <h3>造型精修</h3>
+          <p>比熊圆头、泰迪萌宠装、猫咪局部修剪，保留轮廓也照顾舒适。</p>
+          <span class="price">¥168 起</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 35c9 4 20 4 22-7 2-8-4-15-11-15S11 20 13 35Z"/><path d="M17 30c5 3 11 3 16 0M24 13V7m-7 8-4-4m18 4 4-4"/></svg>
+          <h3>毛发 SPA</h3>
+          <p>海藻泥膜、蓬松护理、静电管理，让长毛与卷毛更容易打理。</p>
+          <span class="price">¥138 起</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c8 4 12 9 12 17 0 7-5 13-12 13S12 32 12 25c0-8 4-13 12-17Z"/><path d="M20 25c1 3 3 5 7 6"/></svg>
+          <h3>敏感皮护理</h3>
+          <p>温和配方、皮肤观察、局部舒缓，适合皮屑、泛红或恢复期宠物。</p>
+          <span class="price">¥158 起</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ritual" id="ritual">
+      <div class="ritual-photo" role="img" aria-label="宠物美容师为狗狗梳理毛发"></div>
+      <div>
+        <p class="eyebrow">SERVICE RITUAL</p>
+        <h2>每一步都有可解释的理由</h2>
+        <div class="steps">
+          <article class="step">
+            <div>
+              <h3>到店评估</h3>
+              <p>确认疫苗、情绪、毛结、皮肤状态与主人期望，提前规避不适。</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>分段洗护</h3>
+              <p>低泡清洁、重点部位二次护理，怕水宠物会加入短暂停顿。</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>造型与记录</h3>
+              <p>修剪完成后拍照建档，同步护理建议与下一次适合到店时间。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="section-head">
+        <h2>常选套餐</h2>
+        <p>实际价格会根据体型、毛量、毛结程度调整，到店评估后再开始服务。</p>
+      </div>
+      <div class="price-board">
+        <article class="package">
+          <small>短毛猫犬</small>
+          <h3>清爽日常</h3>
+          <p class="amount">¥98 <span>/ 起</span></p>
+          <p class="package-note">适合每 2-4 周一次的基础清洁。</p>
+          <ul>
+            <li>沐浴护毛</li>
+            <li>耳眼清洁</li>
+            <li>爪底与脚毛</li>
+            <li>基础状态记录</li>
+          </ul>
+        </article>
+        <article class="package featured">
+          <small>门店推荐</small>
+          <h3>蓬松焕新</h3>
+          <p class="amount">¥198 <span>/ 起</span></p>
+          <p class="package-note">适合换毛季、长毛或需要拍照的宝贝。</p>
+          <ul>
+            <li>深层洗护</li>
+            <li>除浮毛梳理</li>
+            <li>毛发 SPA</li>
+            <li>护理前后照片</li>
+          </ul>
+        </article>
+        <article class="package">
+          <small>精致造型</small>
+          <h3>美容全案</h3>
+          <p class="amount">¥288 <span>/ 起</span></p>
+          <p class="package-note">适合需要完整造型、轮廓修剪和细节护理。</p>
+          <ul>
+            <li>全身造型设计</li>
+            <li>面部与尾部精修</li>
+            <li>皮毛状态建议</li>
+            <li>30 天造型档案</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div>
+        <p class="eyebrow">BOOK A VISIT</p>
+        <h2>预约一个让它舒服的时间</h2>
+        <div class="visit-card">
+          <div class="visit-item">
+            <b>营业时间</b>
+            <span>周二至周日 10:00 - 20:00，周一进行设备消杀与培训。</span>
+          </div>
+          <div class="visit-item">
+            <b>门店地址</b>
+            <span>武汉市江岸区保成路 5 号楼 58 号，认准毛茸光年门店标记。</span>
+          </div>
+          <div class="visit-item">
+            <b>到店提醒</b>
+            <span>首次到店建议携带疫苗记录；胆小宠物可提前备注，我们会预留安静时段。</span>
+          </div>
+        </div>
+        <div class="pet-map" role="img" aria-label="毛茸光年位于武汉市江岸区保成路5号楼58号的可爱风格门店地图">
+          <div class="map-block">社区入口</div>
+          <div class="map-block">咖啡小铺</div>
+          <div class="map-block">便民超市</div>
+          <div class="map-block">停车点</div>
+          <span class="map-road main">保成路</span>
+          <span class="map-road cross">江岸小巷</span>
+          <div class="paw-trail" aria-hidden="true">
+            <span>爪</span>
+            <span>爪</span>
+            <span>爪</span>
+          </div>
+          <div class="store-pin">
+            <span class="pin-badge" aria-hidden="true">爪</span>
+            <b>毛茸光年 Pet Spa</b>
+            <span>保成路 5 号楼 58 号</span>
+          </div>
+          <p class="map-note">顺着保成路看见清爽门头，就到毛孩子的放松站。</p>
+        </div>
+      </div>
+      <div class="booking-panel">
+        <form id="bookingForm">
+          <label>
+            主人姓名
+            <input name="name" autocomplete="name" placeholder="例如：陈小姐" required>
+          </label>
+          <label>
+            联系电话
+            <input name="phone" inputmode="tel" autocomplete="tel" placeholder="用于确认档期" required>
+          </label>
+          <label>
+            宠物类型
+            <select name="pet" required>
+              <option value="">请选择</option>
+              <option>猫咪</option>
+              <option>小型犬</option>
+              <option>中型犬</option>
+              <option>大型犬</option>
+            </select>
+          </label>
+          <label>
+            想做项目
+            <select name="service" required>
+              <option value="">请选择</option>
+              <option>基础洁净浴</option>
+              <option>造型精修</option>
+              <option>毛发 SPA</option>
+              <option>敏感皮护理</option>
+            </select>
+          </label>
+          <label>
+            期望日期
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            期望时段
+            <select name="time" required>
+              <option value="">请选择</option>
+              <option>10:00 - 12:00</option>
+              <option>13:00 - 15:00</option>
+              <option>15:00 - 17:00</option>
+              <option>18:00 - 20:00</option>
+            </select>
+          </label>
+          <label class="wide">
+            备注
+            <input name="note" placeholder="例如：怕吹风、皮肤敏感、希望修短一点">
+          </label>
+          <button class="primary wide" type="submit">提交预约</button>
+          <p class="form-result" id="formResult" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section gallery" aria-label="门店相册">
+      <div class="section-head">
+        <h2>店内环境</h2>
+        <p>从接待等候、独立洗护到造型吹护，门店动线为低应激护理和主人可视化体验服务。</p>
+      </div>
+      <div class="gallery-carousel" data-carousel>
+        <div class="gallery-track">
+          <figure class="gallery-slide">
+            <img src="assets/store-reception.png" alt="中国高端宠物洗护店的接待等候区，暖色木质前台、产品展示墙和可视化洗护窗口">
+            <figcaption>
+              <b>接待等候区</b>
+              <span>温润木质前台、可视化护理窗口和主人等候座位，让进店第一刻保持安静从容。</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="assets/store-bathing-suite.png" alt="中国高端宠物洗护店的玻璃独立洗护间，分区浴缸、恒温灯光和专业洗护用品">
+            <figcaption>
+              <b>独立洗护区</b>
+              <span>玻璃隔间分离干湿动线，恒温浴缸和专业耗材收纳让洗护流程清晰可见。</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="assets/store-grooming-studio.png" alt="中国高端宠物洗护店的造型护理区，美容台、吹护设备、镜面和整洁工具抽屉">
+            <figcaption>
+              <b>造型护理区</b>
+              <span>升降美容台、静音吹护设备和有序工具抽屉，适合精修、梳理与护理记录。</span>
+            </figcaption>
+          </figure>
+        </div>
+        <button class="gallery-control prev" type="button" data-carousel-prev aria-label="上一张">‹</button>
+        <button class="gallery-control next" type="button" data-carousel-next aria-label="下一张">›</button>
+        <div class="gallery-dots" aria-label="店内环境轮播导航">
+          <button class="gallery-dot is-active" type="button" data-carousel-dot="0" aria-label="接待等候区"></button>
+          <button class="gallery-dot" type="button" data-carousel-dot="1" aria-label="独立洗护区"></button>
+          <button class="gallery-dot" type="button" data-carousel-dot="2" aria-label="造型护理区"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>毛茸光年 Pet Spa</strong>
+    <span>电话 021-6608-2026 · 微信 MR-Lightyear</span>
+  </footer>
+
+  <script>
+    const carousel = document.querySelector("[data-carousel]");
+    const track = carousel.querySelector(".gallery-track");
+    const slides = Array.from(carousel.querySelectorAll(".gallery-slide"));
+    const dots = Array.from(carousel.querySelectorAll("[data-carousel-dot]"));
+    const prevButton = carousel.querySelector("[data-carousel-prev]");
+    const nextButton = carousel.querySelector("[data-carousel-next]");
+    let activeSlide = 0;
+    let carouselTimer;
+
+    const showSlide = (index) => {
+      activeSlide = (index + slides.length) % slides.length;
+      track.style.setProperty("--active-slide", activeSlide);
+      dots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("is-active", dotIndex === activeSlide);
+      });
+    };
+
+    const startCarousel = () => {
+      carouselTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+    };
+
+    const restartCarousel = () => {
+      window.clearInterval(carouselTimer);
+      startCarousel();
+    };
+
+    prevButton.addEventListener("click", () => {
+      showSlide(activeSlide - 1);
+      restartCarousel();
+    });
+
+    nextButton.addEventListener("click", () => {
+      showSlide(activeSlide + 1);
+      restartCarousel();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showSlide(Number(dot.dataset.carouselDot));
+        restartCarousel();
+      });
+    });
+
+    startCarousel();
+
+    const form = document.querySelector("#bookingForm");
+    const result = document.querySelector("#formResult");
+    const dateInput = form.querySelector('input[type="date"]');
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    dateInput.min = today.toISOString().slice(0, 10);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = data.get("name").trim() || "您好";
+      const pet = data.get("pet");
+      const service = data.get("service");
+      const date = data.get("date");
+      const time = data.get("time");
+      result.textContent = `${name}，已收到 ${pet}「${service}」预约：${date} ${time}。门店会在 20 分钟内联系您确认。`;
+      form.reset();
+      dateInput.min = today.toISOString().slice(0, 10);
+    });
+  </script>
+</body>
+</html>

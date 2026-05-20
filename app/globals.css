@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #24312c;
+  background:
+    radial-gradient(circle at top left, rgba(146, 189, 199, .28), transparent 34rem),
+    linear-gradient(135deg, #fffdf7 0%, #fff6e8 44%, #edf5ee 100%);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .34;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(71, 107, 85, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 107, 85, .07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.pet-map {
+  isolation: isolate;
+}
+
+.pet-map::before,
+.pet-map::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pet-map::before {
+  inset: 126px -18px auto -18px;
+  height: 58px;
+  transform: rotate(-8deg);
+  border-block: 1px dashed rgba(71, 107, 85, .22);
+  background: rgba(255, 253, 247, .82);
+  box-shadow: 0 20px 0 rgba(255, 253, 247, .55);
+}
+
+.pet-map::after {
+  inset: -30px auto -24px 56%;
+  width: 58px;
+  transform: rotate(13deg);
+  border-inline: 1px dashed rgba(71, 107, 85, .22);
+  background: rgba(255, 253, 247, .74);
+}
+
+.ritual-steps {
+  counter-reset: step;
+}
+
+.ritual-step {
+  counter-increment: step;
+}
+
+.ritual-step::before {
+  content: "0" counter(step);
+}
